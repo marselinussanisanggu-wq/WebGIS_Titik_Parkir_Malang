@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="x-ua-compatible" content="ie=edge" />
+        <title>Persebaran Titik Parkir | Home</title>
+        <meta name="description" content="" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="shortcut icon" type="image/x-icon" href="data/ITN.png" />
+        <!-- Place favicon.ico in the root directory -->
+
+        <!-- ========================= CSS here ========================= -->
+        <link rel="stylesheet" href="assets/css/bootstrap-5.0.0-beta2.min.css" />
+        <link rel="stylesheet" href="assets/css/LineIcons.2.0.css" />
+        <link rel="stylesheet" href="assets/css/tiny-slider.css" />
+        <link rel="stylesheet" href="assets/css/animate.css" />
+        <link rel="stylesheet" href="assets/css/main.css" />
+
+        <!-- Leaflet CSS -->
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+            integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+            crossorigin=""
+        />
+    </head>
+
+    <body>
+        <!-- ========================= preloader start ========================= -->
+        <div class="preloader">
+            <div class="loader">
+                <div class="spinner">
+                    <div class="spinner-container">
+                        <div class="spinner-rotator">
+                            <div class="spinner-left">
+                                <div class="spinner-circle"></div>
+                            </div>
+                            <div class="spinner-right">
+                                <div class="spinner-circle"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- preloader end -->
+
+        <!-- ========================= header start ========================= -->
+        <header class="header">
+            <div class="navbar-area">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-12">
+                            <nav class="navbar navbar-expand-lg">
+                                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                                    <img src="data/ITN.png" alt="Logo" class="logo-itn" />
+                                    <span class="brand-text"
+                                        >Institut Teknologi Nasional Malang</span
+                                    >
+                                </a>
+                                <button
+                                    class="navbar-toggler"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#navbarSupportedContent"
+                                    aria-controls="navbarSupportedContent"
+                                    aria-expanded="false"
+                                    aria-label="Toggle navigation"
+                                >
+                                    <span class="toggler-icon"></span>
+                                    <span class="toggler-icon"></span>
+                                    <span class="toggler-icon"></span>
+                                </button>
+
+                                <div
+                                    class="collapse navbar-collapse sub-menu-bar"
+                                    id="navbarSupportedContent"
+                                >
+                                    <div class="ms-auto">
+                                        <ul id="nav" class="navbar-nav ms-auto">
+                                            <li class="nav-item">
+                                                <a class="page-scroll active" href="#home">Intro</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="page-scroll" href="#about">Objective</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="page-scroll" href="#features">Features</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="page-scroll" href="#team">Team</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="page-scroll" href="#mapping">Mapping</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <!-- navbar collapse -->
+                                <div class="header-btn">
+                                    <a href="#statistic" class="main-btn btn-hover page-scroll"
+                                        >Statistic</a
+                                    >
+                                </div>
+                            </nav>
+                            <!-- navbar -->
+                        </div>
+                    </div>
+                    <!-- row -->
+                </div>
+                <!-- container -->
+            </div>
+            <!-- navbar area -->
+        </header>
+        <!-- ========================= header end ========================= -->
+
+        <!-- ========================= hero-section start ========================= -->
+        <section id="home" class="hero-section wow fadeInUp">
+            <div class="container">
+                <div class="row align-items-center">
+                    <!-- TEXT -->
+                    <div class="col-xl-6 col-lg-6 col-md-12">
+                        <div class="hero-content wow fadeInUp" data-wow-delay=".2s">
+                            <h1>Persebaran Titik Parkir Umum</h1>
+                            <p class="wow fadeInUp" data-wow-delay=".3s">
+                                Parkir adalah keadaan tidak bergerak suatu kendaraan yang tidak
+                                bersifat sementara sedang berhenti dengan pengemudi tidak
+                                meninggalkan kendaraannya (Direktorat Jendral Perhubungan Darat,
+                                1998). Parkir merupakan suatu kebutuhan bagi pemilik kendaraan dan
+                                menginginkan kendaraannya parkir ditempat, dimana tempat tersebut
+                                mudah untuk dicapai. Kemudahan yang diinginkan tersebut salah
+                                satunya adalah parkir di badan jalan (Direktorat Jendral Perhubungan
+                                Darat, 1998).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ========================= hero-section end ========================= -->
+
+        <!-- ========================= about-section start ========================= -->
+        <section id="about" class="about-section wow fadeInUp">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 order-last order-lg-first">
+                        <div class="about-image wow fadeInUp" data-wow-delay=".2s">
+                            <img src="assets/images/about/about-image.svg" alt="" />
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="about-content-wrapper wow fadeInUp" data-wow-delay=".4s">
+                            <div class="section-title">
+                                <h2 class="mb-20">Objective</h2>
+                                <p class="mb-30" style="text-align: justify">
+                                    Tujuan penyelenggaraan perparkiran yang tercantum dalam Lampiran
+                                    Keputusan Menteri Dalam Negeri No. 43 tahun 1980 tentang
+                                    Pengelolaan Perparkiran di daerah, yang menyatakan: Pembinaan
+                                    dan pengelolaan perparkiran merupakan kegiatan yang perlu
+                                    dilaksanakan secara terpadu dan terkendali di daerahnya, hal itu
+                                    bertujuan untuk menjamin agar dalam pelaksanaannya dapat
+                                    diselenggarakan pembinaan yang berhasil mewujudkan penataan
+                                    lingkungan perkotaan, kelancaran lalu lintas jalan, ketertiban
+                                    administrasi pendapatan daerah serta dapat mengurangi beban
+                                    sosial melalui penyerapan tenaga kerja. Fasilitas parkir untuk
+                                    umum adalah tempat yang berupa gedung parkir atau taman parkir
+                                    untuk umum yang diusahakan sebagai kegiatan tersendiri.
+                                    Fasilitas parkir sebagai fasilitas penunjang adalah tempat yang
+                                    berupa gedung parkir atau taman parkir yang disediakan untuk
+                                    menunjang kegiatan pada bangunan utama.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ========================= about-section end ========================= -->
+
+        <!-- ========================= feature-section start ========================= -->
+        <section id="features" class="feature-section wow fadeInUp">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-5 col-md-10 wow fadeInUp">
+                        <div class="section-title mb-60">
+                            <h2 class="mb-20">Features</h2>
+                            <p style="text-align: justify">
+                                Website ini menyajikan informasi persebaran titik parkir umum yang
+                                dilengkapi dengan peta interaktif, fitur penyaringan, dan
+                                visualisasi statistik untuk membantu pengguna menemukan parkir
+                                secara efektif.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+                                <div class="single-feature">
+                                    <div class="feature-icon">
+                                        <i class="lni lni-map-marker"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Pemetaan Titik Parkir</h4>
+                                        <p>
+                                            Menampilkan lokasi titik parkir umum pada peta
+                                            interaktif untuk memudahkan pencarian lokasi parkir.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+                                <div class="single-feature">
+                                    <div class="feature-icon">
+                                        <i class="lni lni-car"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Filter Jenis Parkir</h4>
+                                        <p>
+                                            Memfilter titik parkir berdasarkan jenis kendaraan
+                                            seperti mobil, motor, atau parkir campuran.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+                                <div class="single-feature">
+                                    <div class="feature-icon">
+                                        <i class="lni lni-timer"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Jam Operasional</h4>
+                                        <p>
+                                            Menyaring titik parkir berdasarkan jam operasional
+                                            seperti 24 jam, siang, atau malam.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+                                <div class="single-feature">
+                                    <div class="feature-icon">
+                                        <i class="lni lni-apartment"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Fasilitas & Area Parkir</h4>
+                                        <p>
+                                            Menampilkan titik parkir berdasarkan fasilitas seperti
+                                            CCTV, parkir beratap, area mall, atau badan jalan.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-12 col-md-12 wow fadeInUp" data-wow-delay=".2s">
+                                <div class="single-feature">
+                                    <div class="feature-icon">
+                                        <i class="lni lni-bar-chart"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Statistik Titik Parkir</h4>
+                                        <p>
+                                            Menyajikan grafik jumlah dan status titik parkir untuk
+                                            mendukung analisis dan pengambilan keputusan.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= feature-section end ========================= -->
+
+        <!-- ========================= team style-1 start ========================= -->
+        <section id="team" class="team-section team-style-1">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xxl-5 col-xl-5 col-lg-7 col-md-10">
+                        <div class="section-title text-center mb-60">
+                            <h3 class="mb-15 wow fadeInUp" data-wow-delay=".2s">Our Team</h3>
+                            <p class="wow fadeInUp" data-wow-delay=".4s">
+                                Kami adalah tim yang bekerja sama dalam pengembangan website
+                                pemetaan titik parkir umum untuk memberikan informasi lokasi,
+                                fasilitas, dan statistik parkir secara jelas dan mudah dipahami.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="row row-cols-xl-5 row-cols-lg-4 row-cols-md-3 row-cols-sm-2 row-cols-1 g-4"
+                >
+                    <div class="col">
+                        <div class="single-team wow fadeInUp" data-wow-delay=".2s">
+                            <div class="image">
+                                <img src="Anggota/Marselinus.jpg" alt="" />
+                            </div>
+                            <div class="info">
+                                <h6>Marselinus K. Sani Sanggu</h6>
+                                <p>2225024</p>
+                                <ul class="socials">
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-facebook-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-twitter-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-instagram-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-linkedin-original"></i> </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="single-team wow fadeInUp" data-wow-delay=".2s">
+                            <div class="image">
+                                <img src="Anggota/Gregory.jpg" alt="" />
+                            </div>
+                            <div class="info">
+                                <h6>Gregory Wahyudi Januar</h6>
+                                <p>2225018</p>
+                                <ul class="socials">
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-facebook-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-twitter-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-instagram-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-linkedin-original"></i> </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="single-team wow fadeInUp" data-wow-delay=".2s">
+                            <div class="image">
+                                <img src="Anggota/Sari.jpg" alt="" />
+                            </div>
+                            <div class="info">
+                                <h6>Sari Eviana Kombong Kila</h6>
+                                <p>2225042</p>
+                                <ul class="socials">
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-facebook-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-twitter-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-instagram-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-linkedin-original"></i> </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="single-team wow fadeInUp" data-wow-delay=".2s">
+                            <div class="image">
+                                <img src="Anggota/Refi.jpg" alt="" />
+                            </div>
+                            <div class="info">
+                                <h6>Refi Marinda</h6>
+                                <p>2225026</p>
+                                <ul class="socials">
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-facebook-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-twitter-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-instagram-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-linkedin-original"></i> </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="single-team wow fadeInUp" data-wow-delay=".2s">
+                            <div class="image">
+                                <img src="Anggota/Aji.JPG" alt="" />
+                            </div>
+                            <div class="info">
+                                <h6>Aji Afiansyah</h6>
+                                <p>2225008</p>
+                                <ul class="socials">
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-facebook-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-twitter-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-instagram-filled"></i> </a>
+                                    </li>
+                                    <li>
+                                        <a href="#0"> <i class="lni lni-linkedin-original"></i> </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ========================= team style-1 end ========================= -->
+
+        <!-- ========================= map-section start ========================= -->
+        <section id="mapping" class="map-section pt-130 pb-100">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xxl-5 col-xl-5 col-lg-7 col-md-10">
+                        <div class="section-title text-center mb-60">
+                            <h3 class="mb-15 wow fadeInUp" data-wow-delay=".2s">Mapping</h3>
+                            <p class="wow fadeInUp" data-wow-delay=".4s">
+                                Peta interaktif yang menampilkan persebaran titik parkir umum
+                                berdasarkan lokasi geografis. Pengguna dapat memfilter titik parkir
+                                berdasarkan jenis parkir, jam operasional, serta fasilitas atau area
+                                untuk memudahkan pencarian informasi parkir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-box wow fadeInUp">
+                    <div class="row g-3 align-items-end">
+                        <!-- Jenis Parkir -->
+                        <div class="col-md-3">
+                            <label class="form-label">Jenis Parkir</label>
+                            <select id="jenisSelect" class="form-select">
+                                <option value="">Semua</option>
+                                <option value="mobil">Mobil</option>
+                                <option value="motor">Motor</option>
+                                <option value="campuran">Campuran</option>
+                            </select>
+                        </div>
+
+                        <!-- Jam Operasional -->
+                        <div class="col-md-3">
+                            <label class="form-label">Jam Operasional</label>
+                            <select id="jamSelect" class="form-select">
+                                <option value="">Semua</option>
+                                <option value="24jam">24 Jam</option>
+                                <option value="siang">Siang (06.00 - 18.00)</option>
+                                <option value="malam">Malam (18.00 - 06.00)</option>
+                            </select>
+                        </div>
+
+                        <!-- Fasilitas / Area -->
+                        <div class="col-md-3">
+                            <label class="form-label">Fasilitas / Area</label>
+                            <select id="areaSelect" class="form-select">
+                                <option value="">Semua</option>
+                                <option value="cctv">CCTV</option>
+                                <option value="atap">Atap</option>
+                                <option value="mall">Area Mall</option>
+                                <option value="jalan">Badan Jalan</option>
+                            </select>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="col-md-3 d-flex gap-2 align-items-end">
+                            <button id="applyBtn" class="filter-btn btn-hover">Filter</button>
+                            <button id="resetBtn" class="reset-btn btn-hover">Reset</button>
+                        </div>
+                    </div>
+
+                    <div id="map" class="map"></div>
+                </div>
+            </div>
+        </section>
+        <!-- ========================= mapping-section end ========================= -->
+
+        <!-- ========================= statistic-section end ========================= -->
+        <section id="statistic" class="statistic-section pt-130 pb-100">
+            <div class="container">
+                <!-- Title -->
+                <div class="row justify-content-center">
+                    <div class="col-xxl-5 col-xl-5 col-lg-7 col-md-10">
+                        <div class="section-title text-center mb-60">
+                            <h3 class="mb-15 wow fadeInUp" data-wow-delay=".2s">
+                                Statistik Parkir
+                            </h3>
+                            <p class="wow fadeInUp" data-wow-delay=".4s">
+                                Ringkasan visual data titik parkir berdasarkan kategori dan area.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="row g-4">
+                    <!-- Bar Chart -->
+                    <div class="col-lg-7">
+                        <div class="stat-card wow fadeInUp" data-wow-delay=".2s">
+                            <div class="stat-card-header">
+                                <h5>Jumlah Titik Parkir per Area</h5>
+                            </div>
+                            <div class="stat-card-body">
+                                <canvas id="barChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pie Chart -->
+                    <div class="col-lg-5">
+                        <div class="stat-card wow fadeInUp" data-wow-delay=".3s">
+                            <div class="stat-card-header">
+                                <h5>Status Titik Parkir</h5>
+                            </div>
+                            <div class="stat-card-body">
+                                <canvas id="pieChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= footer start ========================= -->
+        <footer class="footer pt-120">
+            <div class="container">
+                <div class="row">
+                    <!-- Brand & Description -->
+                    <div class="col-xl-4 col-lg-4 col-md-6 col-sm-10">
+                        <div class="footer-widget">
+                            <div class="logo mb-20">
+                                <a href="index.html" class="d-flex align-items-center gap-2">
+                                    <img src="data/ITN.png" alt="Logo" style="height: 40px" />
+                                    <span class="fw-bold">Persebaran Titik Parkir Umum</span>
+                                </a>
+                            </div>
+                            <p class="desc">
+                                Website pemetaan titik parkir umum yang menyajikan informasi lokasi,
+                                jenis parkir, jam operasional, fasilitas, serta statistik parkir
+                                dalam bentuk peta dan visualisasi data.
+                            </p>
+
+                            <ul class="social-links">
+                                <li>
+                                    <a href="#0"><i class="lni lni-instagram"></i></a>
+                                </li>
+                                <li>
+                                    <a href="#0"><i class="lni lni-facebook"></i></a>
+                                </li>
+                                <li>
+                                    <a href="#0"><i class="lni lni-linkedin"></i></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6">
+                        <div class="footer-widget">
+                            <h3>Navigasi</h3>
+                            <ul class="links">
+                                <li><a href="#home">Home</a></li>
+                                <li><a href="#about">Objective</a></li>
+                                <li><a href="#features">Features</a></li>
+                                <li><a href="#mapping">Mapping</a></li>
+                                <li><a href="#statistic">Statistic</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                        <div class="footer-widget">
+                            <h3>Fitur Utama</h3>
+                            <ul class="links">
+                                <li><a href="#mapping">Peta Titik Parkir</a></li>
+                                <li><a href="#mapping">Filter Jenis & Jam Parkir</a></li>
+                                <li><a href="#mapping">Fasilitas & Area Parkir</a></li>
+                                <li><a href="#statistic">Grafik & Statistik</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="col-xl-3 col-lg-3 col-md-6">
+                        <div class="footer-widget">
+                            <h3>Informasi</h3>
+                            <p class="desc mb-10">
+                                Proyek ini dikembangkan sebagai bagian dari kegiatan akademik
+                                Institut Teknologi Nasional Malang.
+                            </p>
+                            <p class="desc mb-0">
+                                © 2025 — Persebaran Titik Parkir Umum<br />
+                                ITN Malang
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ========================= footer end ========================= -->
+
+        <!-- ========================= scroll-top ========================= -->
+        <a href="#" class="scroll-top btn-hover">
+            <i class="lni lni-chevron-up"></i>
+        </a>
+
+        <!-- ========================= JS here ========================= -->
+        <script src="assets/js/bootstrap-5.0.0-beta2.min.js"></script>
+        <script src="assets/js/tiny-slider.js"></script>
+        <script src="assets/js/wow.min.js"></script>
+        <script src="assets/js/polyfill.js"></script>
+        <script src="assets/js/main.js"></script>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="js/control.js"></script>
+        <!-- Link to Chart.js for generating charts -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const pieCanvas = document.getElementById("pieChart");
+                const barCanvas = document.getElementById("barChart");
+
+                if (!pieCanvas || !barCanvas) {
+                    console.warn("Canvas chart belum ada di DOM");
+                    return;
+                }
+
+                // ===== PIE CHART =====
+                const pieChart = new Chart(pieCanvas.getContext("2d"), {
+                    type: "pie",
+                    data: {
+                        labels: ["Tersedia", "Perbaikan", "Penuh", "Lainnya"],
+                        datasets: [
+                            {
+                                data: [20, 30, 10, 40],
+                                backgroundColor: ["#ff9999", "#66b3ff", "#99ff99", "#ffcc99"],
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { position: "top" },
+                        },
+                    },
+                });
+
+                // ===== BAR CHART =====
+                const barChart = new Chart(barCanvas.getContext("2d"), {
+                    type: "bar",
+                    data: {
+                        labels: ["Kampus", "Komersial", "Permukiman", "Wisata"],
+                        datasets: [
+                            {
+                                label: "Jumlah Titik Parkir",
+                                data: [15, 25, 35, 45],
+                                backgroundColor: "#66cdaa",
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: { beginAtZero: true },
+                        },
+                    },
+                });
+            });
+        </script>
+    </body>
+</html>

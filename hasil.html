@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hasil Kelompok — Peta WebGIS</title>
+
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <!-- Link to Chart.js for generating charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="page page-hasil">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-title">Persebaran Titik Parkir Umum</a>
+      </div>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="profil.html">Profil Kelompok</a>
+        <a class="nav-link active" href="hasil.html">Hasil Kelompok</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sidebar filter + Map -->
+  <div class="map-layout">
+    <!-- Sidebar (fixed left) -->
+    <aside class="sidebar card" id="filterSidebar">
+      <h3 class="sidebar-title">Filter Pencarian</h3>
+      <div class="form-group">
+        <label for="jenisSelect">Jenis Parkir</label>
+        <select id="jenisSelect" class="select"></select>
+      </div>
+      <div class="form-group">
+        <label for="jamSelect">Jam Operasional</label>
+        <select id="jamSelect" class="select"></select>
+      </div>
+      <div class="form-group">
+        <label for="areaSelect">Fasilitas / Area</label>
+        <select id="areaSelect" class="select"></select>
+      </div>
+      <div class="form-actions">
+        <button id="applyBtn" class="btn btn-primary">Terapkan Filter</button>
+        <button id="resetBtn" class="btn btn-outline">Reset</button>
+      </div>
+    </aside>
+
+    <!-- Map area -->
+    <main class="map-area">
+      <section class="container main-content">
+        <section class="card map-card">
+          <h1 class="title">Peta Interaktif — Titik Parkir Umum</h1>
+          <div id="map" class="map"></div>
+          <div class="map-legend card">
+            <h3>Petunjuk</h3>
+            <ul>
+              <li>Gunakan filter untuk mencari titik parkir.</li>
+              <li>Klik titik parkir untuk melihat informasi lebih lanjut.</li>
+            </ul>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- New Section for Charts -->
+  <section class="charts card">
+    <h2 class="subtitle">Statistik Titik Parkir</h2>
+    <div class="chart">
+      <canvas id="pieChart"></canvas>
+    </div>
+    <div class="chart">
+      <canvas id="barChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year3"></span> Kelompok 5 — WebGIS</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="js/control.js"></script>
+  
+  <!-- Initialize charts -->
+  <script>
+    // Data for Pie and Bar Charts (From previous CSV processing)
+    const statusData = [20, 30, 10, 40];  // Example data: status counts
+    const statusLabels = ['Tersedia', 'Perbaikan', 'Penuh', 'Lainnya']; // Pie chart labels
+
+    const areaData = [15, 25, 35, 45];  // Example data: area counts
+    const areaLabels = ['Kampus', 'Komersial', 'Permukiman', 'Wisata']; // Bar chart labels
+
+    // Pie Chart
+    const pieCtx = document.getElementById('pieChart').getContext('2d');
+    const pieChart = new Chart(pieCtx, {
+      type: 'pie',
+      data: {
+        labels: statusLabels,
+        datasets: [{
+          data: statusData,
+          backgroundColor: ['#ff9999', '#66b3ff', '#99ff99', '#ffcc99'],
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'top',
+          },
+          tooltip: {
+            callbacks: {
+              label: function(tooltipItem) {
+                return tooltipItem.label + ': ' + tooltipItem.raw + ' Titik';
+              }
+            }
+          }
+        }
+      }
+    });
+
+    // Bar Chart
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    const barChart = new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: areaLabels,
+        datasets: [{
+          label: 'Jumlah Titik Parkir',
+          data: areaData,
+          backgroundColor: '#66cdaa',
+          borderColor: '#45a15d',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        },
+        plugins: {
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+  </script>
+
+  <script>
+    document.getElementById('year3').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

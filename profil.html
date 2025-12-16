@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profil Kelompok — Kelompok 5</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page page-profil">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-title">Persebaran Titik Parkir Umum</a>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="profil.html">Profil Kelompok</a>
+        <a class="nav-link" href="hasil.html">Hasil Kelompok</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card profil-hero">
+      <h1 class="title">Profil Kelompok</h1>
+      <p class="lead">Susunan anggota Kelompok 5 — Tugas WebGIS: Persebaran Titik Parkir Umum.</p>
+    </section>
+
+    <section class="cards-grid">
+      <!-- Card template: ganti path foto sesuai folder Anggota -->
+      <article class="member-card">
+        <img class="member-photo" src="Anggota/Marselinus.jpg" alt="Marselinus K. Sani Sanggu" onerror="this.src='assets/placeholder.png'">
+        <div class="member-body">
+          <h3 class="member-name">Marselinus K. Sani Sanggu</h3>
+          <p class="member-nim">2225024</p>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <img class="member-photo" src="Anggota/Gregory.jpg" alt="Gregory Wahyudi Januar" onerror="this.src='assets/placeholder.png'">
+        <div class="member-body">
+          <h3 class="member-name">Gregory Wahyudi Januar</h3>
+          <p class="member-nim">2225018</p>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <img class="member-photo" src="Anggota/Sari.jpg" alt="Sari Eviana Kombong Kila" onerror="this.src='assets/placeholder.png'">
+        <div class="member-body">
+          <h3 class="member-name">Sari Eviana Kombong Kila</h3>
+          <p class="member-nim">2225042</p>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <img class="member-photo" src="Anggota/Refi.jpg" alt="Refi Marinda" onerror="this.src='assets/placeholder.png'">
+        <div class="member-body">
+          <h3 class="member-name">Refi Marinda</h3>
+          <p class="member-nim">2225026</p>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <img class="member-photo" src="Anggota/Aji.jpg" alt="Aji Afiansyah" onerror="this.src='assets/placeholder.png'">
+        <div class="member-body">
+          <h3 class="member-name">Aji Afiansyah</h3>
+          <p class="member-nim">2225008</p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year2"></span> Kelompok 5</p>
+      <p><a href="index.html">Kembali ke Home</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year2').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
